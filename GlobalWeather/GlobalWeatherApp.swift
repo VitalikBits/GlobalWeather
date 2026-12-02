@@ -1,17 +1,13 @@
-//
-//  GlobalWeatherApp.swift
-//  GlobalWeather
-//
-//  Created by stud on 01.12.2026.
-//
-
 import SwiftUI
+import SwiftData
 
 @main
 struct GlobalWeatherApp: App {
+
     var body: some Scene {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: FavoriteCity.self)
     }
 }

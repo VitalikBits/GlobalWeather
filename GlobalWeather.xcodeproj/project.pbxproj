@@ -14,6 +14,15 @@
 		A1226DFB30BEC3FC00244698 /* GlobalWeatherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1226DFA30BEC3FC00244698 /* GlobalWeatherTests.swift */; };
 		A1226E0530BEC3FC00244698 /* GlobalWeatherUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1226E0430BEC3FC00244698 /* GlobalWeatherUITests.swift */; };
 		A1226E0730BEC3FC00244698 /* GlobalWeatherUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1226E0630BEC3FC00244698 /* GlobalWeatherUITestsLaunchTests.swift */; };
+		A1EF5AE230C0177900043041 /* WeatherModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EF5AE130C0177900043041 /* WeatherModels.swift */; };
+		A1EF5AE430C017E100043041 /* APIConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EF5AE330C017E100043041 /* APIConfig.swift */; };
+		A1EF5AE630C0184700043041 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EF5AE530C0184700043041 /* WeatherService.swift */; };
+		A1EF5AE830C0188E00043041 /* WeatherViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EF5AE730C0188E00043041 /* WeatherViewModel.swift */; };
+		A1EF5AEA30C01B1700043041 /* WeatherPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EF5AE930C01B1700043041 /* WeatherPresentation.swift */; };
+		A1EF5AEC30C01F6A00043041 /* FavoriteCity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EF5AEB30C01F6A00043041 /* FavoriteCity.swift */; };
+		A1EF5AEE30C0200500043041 /* FavoriteCitiesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EF5AED30C0200500043041 /* FavoriteCitiesView.swift */; };
+		A1EF5AF030C02A1F00043041 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EF5AEF30C02A1F00043041 /* LocationManager.swift */; };
+		A1EF5AF230C0360C00043041 /* WheatherTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EF5AF130C0360C00043041 /* WheatherTheme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -44,6 +53,15 @@
 		A1226E0030BEC3FC00244698 /* GlobalWeatherUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GlobalWeatherUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1226E0430BEC3FC00244698 /* GlobalWeatherUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalWeatherUITests.swift; sourceTree = "<group>"; };
 		A1226E0630BEC3FC00244698 /* GlobalWeatherUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalWeatherUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		A1EF5AE130C0177900043041 /* WeatherModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherModels.swift; sourceTree = "<group>"; };
+		A1EF5AE330C017E100043041 /* APIConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIConfig.swift; sourceTree = "<group>"; };
+		A1EF5AE530C0184700043041 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		A1EF5AE730C0188E00043041 /* WeatherViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherViewModel.swift; sourceTree = "<group>"; };
+		A1EF5AE930C01B1700043041 /* WeatherPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherPresentation.swift; sourceTree = "<group>"; };
+		A1EF5AEB30C01F6A00043041 /* FavoriteCity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteCity.swift; sourceTree = "<group>"; };
+		A1EF5AED30C0200500043041 /* FavoriteCitiesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteCitiesView.swift; sourceTree = "<group>"; };
+		A1EF5AEF30C02A1F00043041 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		A1EF5AF130C0360C00043041 /* WheatherTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheatherTheme.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -96,6 +114,12 @@
 			children = (
 				A1226DE930BEC3FA00244698 /* GlobalWeatherApp.swift */,
 				A1226DEB30BEC3FA00244698 /* ContentView.swift */,
+				A1226E1830BEC6B900244698 /* Resources */,
+				A1226E1730BEC69100244698 /* Utilities */,
+				A1226E1630BEC68400244698 /* Services */,
+				A1226E1530BEC67100244698 /* ViewModels */,
+				A1226E1430BEC66600244698 /* Views */,
+				A1226E1330BEC65600244698 /* Models */,
 				A1226DED30BEC3FC00244698 /* Assets.xcassets */,
 				A1226DEF30BEC3FC00244698 /* Preview Content */,
 			);
@@ -125,6 +149,57 @@
 				A1226E0630BEC3FC00244698 /* GlobalWeatherUITestsLaunchTests.swift */,
 			);
 			path = GlobalWeatherUITests;
+			sourceTree = "<group>";
+		};
+		A1226E1330BEC65600244698 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A1EF5AE130C0177900043041 /* WeatherModels.swift */,
+				A1EF5AEB30C01F6A00043041 /* FavoriteCity.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A1226E1430BEC66600244698 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A1EF5AED30C0200500043041 /* FavoriteCitiesView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A1226E1530BEC67100244698 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				A1EF5AE730C0188E00043041 /* WeatherViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		A1226E1630BEC68400244698 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A1EF5AE530C0184700043041 /* WeatherService.swift */,
+				A1EF5AEF30C02A1F00043041 /* LocationManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A1226E1730BEC69100244698 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				A1EF5AE930C01B1700043041 /* WeatherPresentation.swift */,
+				A1EF5AF130C0360C00043041 /* WheatherTheme.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		A1226E1830BEC6B900244698 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A1EF5AE330C017E100043041 /* APIConfig.swift */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -257,7 +332,16 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1EF5AE630C0184700043041 /* WeatherService.swift in Sources */,
+				A1EF5AEA30C01B1700043041 /* WeatherPresentation.swift in Sources */,
+				A1EF5AF230C0360C00043041 /* WheatherTheme.swift in Sources */,
+				A1EF5AF030C02A1F00043041 /* LocationManager.swift in Sources */,
+				A1EF5AE830C0188E00043041 /* WeatherViewModel.swift in Sources */,
 				A1226DEC30BEC3FA00244698 /* ContentView.swift in Sources */,
+				A1EF5AE230C0177900043041 /* WeatherModels.swift in Sources */,
+				A1EF5AE430C017E100043041 /* APIConfig.swift in Sources */,
+				A1EF5AEE30C0200500043041 /* FavoriteCitiesView.swift in Sources */,
+				A1EF5AEC30C01F6A00043041 /* FavoriteCity.swift in Sources */,
 				A1226DEA30BEC3FA00244698 /* GlobalWeatherApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -424,6 +508,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"GlobalWeather/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Застосунок використовуєвашу шеолокацію для відобаження місцевої погоди";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -452,6 +537,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"GlobalWeather/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Застосунок використовуєвашу шеолокацію для відобаження місцевої погоди";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
