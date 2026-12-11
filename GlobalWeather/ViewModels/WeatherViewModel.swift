@@ -5,6 +5,7 @@ import Combine
 final class WeatherViewModel: ObservableObject {
 
     @Published var cityName = "Lviv"
+    @Published var selectedCity: CitySuggestion?
     @Published var currentWeather: CurrentWeather?
     @Published var forecast: [ForecastItem] = []
     @Published var isLoading = false
@@ -13,7 +14,8 @@ final class WeatherViewModel: ObservableObject {
     private let weatherService = WeatherService()
 
     func loadWeather(
-        location: WeatherLocation? = nil
+        location: WeatherLocation? = nil,
+        citySuggestion: CitySuggestion? = nil
     ) async {
 
         guard !isLoading else { return }
@@ -62,10 +64,10 @@ final class WeatherViewModel: ObservableObject {
 
             currentWeather = weather
             forecast = forecastResponse.list
+            selectedCity = citySuggestion
 
             if case .coordinates = selectedLocation {
-
-                cityName = weather.name
+                cityName = citySuggestion?.name ?? weather.name
             }
 
         } catch {

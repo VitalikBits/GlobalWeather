@@ -7,6 +7,22 @@ struct ContentView: View {
     @StateObject private var locationManager = LocationManager()
     @FocusState private var isSearchFocused: Bool
 
+    @State private var citySuggestions: [CitySuggestion] = []
+
+    @State private var isSearchingCities = false
+
+    @State private var citySearchError: String?
+
+    @State private var loadedQuery = ""
+
+    private var suggestionQuery: String {
+        isSearchFocused
+            ? viewModel.cityName.trimmingCharacters(
+                in: .whitespacesAndNewlines
+            )
+            : ""
+    }
+    
     @Environment(\.modelContext)
     private var modelContext
 
@@ -38,6 +54,8 @@ struct ContentView: View {
 
                     searchBar
 
+                    citySuggestionsView
+                    
                     if let error = locationManager.errorMessage {
 
                         Text(error)
@@ -127,6 +145,11 @@ struct ContentView: View {
         }
         .task {
             await viewModel.loadWeather()
+        }
+        .task(id: suggestionQuery) {
+            await loadCitySuggestions(
+                query: suggestionQuery
+            )
         }
     }
 
@@ -260,6 +283,7 @@ struct ContentView: View {
     // MARK: - Пошук міста
 
     private var searchBar: some View {
+
         HStack(spacing: 12) {
 
             Image(systemName: "magnifyingglass")
@@ -272,18 +296,27 @@ struct ContentView: View {
             .submitLabel(.search)
             .autocorrectionDisabled()
             .onSubmit {
-                searchWeather()
+                isSearchFocused = true
             }
 
-            Button {
-                searchWeather()
-            } label: {
-                Image(systemName: "arrow.right.circle.fill")
-                    .font(.title2)
+            if !viewModel.cityName.isEmpty {
+
+                Button {
+                    viewModel.cityName = ""
+                    isSearchFocused = true
+                } label: {
+
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.title2)
+                        .foregroundStyle(
+                            .white.opacity(0.7)
+                        )
+                }
             }
         }
         .disabled(
-            viewModel.isLoading || locationManager.isLocating
+            viewModel.isLoading ||
+            locationManager.isLocating
         )
         .padding()
         .background(
@@ -291,7 +324,7 @@ struct ContentView: View {
             in: RoundedRectangle(cornerRadius: 16)
         )
     }
-
+    
     private func searchWeather() {
         isSearchFocused = false
 
@@ -299,7 +332,190 @@ struct ContentView: View {
             await viewModel.loadWeather()
         }
     }
+    
+    // MARK: - Список результатів пошуку
 
+    @ViewBuilder
+    private var citySuggestionsView: some View {
+
+        if isSearchFocused && suggestionQuery.count >= 2 {
+
+            VStack(alignment: .leading, spacing: 10) {
+
+                Text("РЕЗУЛЬТАТИ ПОШУКУ")
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.7))
+
+                if isSearchingCities ||
+                    loadedQuery != suggestionQuery {
+
+                    HStack {
+                        Spacer()
+                        ProgressView("Пошук міст...")
+                        Spacer()
+                    }
+                    .padding()
+
+                } else if let error = citySearchError {
+
+                    Text(error)
+                        .font(.subheadline)
+                        .padding(.vertical, 10)
+
+                } else if citySuggestions.isEmpty {
+
+                    Text("Міста не знайдено")
+                        .foregroundStyle(.white.opacity(0.7))
+                        .padding(.vertical, 10)
+
+                } else {
+
+                    ScrollView {
+
+                        LazyVStack(spacing: 0) {
+
+                            ForEach(citySuggestions) { city in
+
+                                Button {
+
+                                    selectCity(city)
+
+                                } label: {
+
+                                    HStack(spacing: 12) {
+
+                                        Image(systemName: "mappin.circle.fill")
+                                            .font(.title2)
+                                            .foregroundStyle(.cyan)
+
+                                        VStack(
+                                            alignment: .leading,
+                                            spacing: 5
+                                        ) {
+
+                                            Text(city.name)
+                                                .font(.headline)
+
+                                            Text(city.subtitle)
+                                                .font(.caption)
+                                                .foregroundStyle(
+                                                    .white.opacity(0.7)
+                                                )
+                                        }
+
+                                        Spacer()
+
+                                        Image(systemName: "chevron.right")
+                                            .font(.caption)
+                                    }
+                                    .frame(minHeight: 64)
+                                    .padding(.vertical, 3)
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+
+                                if city.id != citySuggestions.last?.id {
+                                    Divider()
+                                }
+                            }
+                        }
+                    }
+                    .frame(
+                        height: min(
+                            CGFloat(citySuggestions.count) * 71,
+                            260
+                        )
+                    )
+                    .scrollDismissesKeyboard(.never)
+                }
+            }
+            .padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                Color.white.opacity(0.15),
+                in: RoundedRectangle(cornerRadius: 16)
+            )
+        }
+    }
+    
+    // MARK: - Завантаження підказок
+
+    @MainActor
+    private func loadCitySuggestions(
+        query: String
+    ) async {
+
+        guard !Task.isCancelled else {
+            return
+        }
+
+        citySuggestions = []
+        citySearchError = nil
+        loadedQuery = query
+
+        guard query.count >= 2 else {
+            isSearchingCities = false
+            return
+        }
+
+        isSearchingCities = true
+
+        do {
+
+            // Затримка 400 мілісекунд
+            try await Task.sleep(
+                nanoseconds: 400_000_000
+            )
+
+            let results = try await CitySearchService.search(
+                query: query
+            )
+
+            try Task.checkCancellation()
+
+            guard query == suggestionQuery else {
+                return
+            }
+
+            citySuggestions = results
+            isSearchingCities = false
+
+        } catch {
+
+            guard !Task.isCancelled,
+                  query == suggestionQuery else {
+                return
+            }
+
+            citySearchError =
+                "Не вдалося завантажити список міст."
+
+            isSearchingCities = false
+        }
+    }
+
+    // MARK: - Вибір міста
+
+    private func selectCity(
+        _ city: CitySuggestion
+    ) {
+
+        isSearchFocused = false
+        viewModel.cityName = city.name
+        citySuggestions = []
+
+        Task {
+
+            await viewModel.loadWeather(
+                location: .coordinates(
+                    latitude: city.latitude,
+                    longitude: city.longitude
+                ),
+                citySuggestion: city
+            )
+        }
+    }
+    
     // MARK: - Поточна погода
 
     private func currentWeatherView(
@@ -309,9 +525,14 @@ struct ContentView: View {
         VStack(spacing: 8) {
 
             Text(
-                weather.name +
-                (weather.sys.country.map { ", \($0)" } ?? "")
+                (viewModel.selectedCity?.name ?? weather.name) +
+                (
+                    (viewModel.selectedCity?.countryCode ??
+                     weather.sys.country)
+                        .map { ", \($0)" } ?? ""
+                )
             )
+            
             .font(.largeTitle)
             .fontWeight(.medium)
 

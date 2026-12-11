@@ -14,6 +14,8 @@
 		A1226DFB30BEC3FC00244698 /* GlobalWeatherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1226DFA30BEC3FC00244698 /* GlobalWeatherTests.swift */; };
 		A1226E0530BEC3FC00244698 /* GlobalWeatherUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1226E0430BEC3FC00244698 /* GlobalWeatherUITests.swift */; };
 		A1226E0730BEC3FC00244698 /* GlobalWeatherUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1226E0630BEC3FC00244698 /* GlobalWeatherUITestsLaunchTests.swift */; };
+		A1CF0A1730C2A35400F72688 /* CitySuggestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CF0A1630C2A35400F72688 /* CitySuggestion.swift */; };
+		A1CF0A1930C2A39A00F72688 /* CitySearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CF0A1830C2A39A00F72688 /* CitySearchService.swift */; };
 		A1EF5AE230C0177900043041 /* WeatherModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EF5AE130C0177900043041 /* WeatherModels.swift */; };
 		A1EF5AE430C017E100043041 /* APIConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EF5AE330C017E100043041 /* APIConfig.swift */; };
 		A1EF5AE630C0184700043041 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EF5AE530C0184700043041 /* WeatherService.swift */; };
@@ -53,6 +55,8 @@
 		A1226E0030BEC3FC00244698 /* GlobalWeatherUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GlobalWeatherUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1226E0430BEC3FC00244698 /* GlobalWeatherUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalWeatherUITests.swift; sourceTree = "<group>"; };
 		A1226E0630BEC3FC00244698 /* GlobalWeatherUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalWeatherUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		A1CF0A1630C2A35400F72688 /* CitySuggestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CitySuggestion.swift; sourceTree = "<group>"; };
+		A1CF0A1830C2A39A00F72688 /* CitySearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CitySearchService.swift; sourceTree = "<group>"; };
 		A1EF5AE130C0177900043041 /* WeatherModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherModels.swift; sourceTree = "<group>"; };
 		A1EF5AE330C017E100043041 /* APIConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIConfig.swift; sourceTree = "<group>"; };
 		A1EF5AE530C0184700043041 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
@@ -156,6 +160,7 @@
 			children = (
 				A1EF5AE130C0177900043041 /* WeatherModels.swift */,
 				A1EF5AEB30C01F6A00043041 /* FavoriteCity.swift */,
+				A1CF0A1630C2A35400F72688 /* CitySuggestion.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -181,6 +186,7 @@
 			children = (
 				A1EF5AE530C0184700043041 /* WeatherService.swift */,
 				A1EF5AEF30C02A1F00043041 /* LocationManager.swift */,
+				A1CF0A1830C2A39A00F72688 /* CitySearchService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -332,12 +338,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1CF0A1730C2A35400F72688 /* CitySuggestion.swift in Sources */,
 				A1EF5AE630C0184700043041 /* WeatherService.swift in Sources */,
 				A1EF5AEA30C01B1700043041 /* WeatherPresentation.swift in Sources */,
 				A1EF5AF230C0360C00043041 /* WheatherTheme.swift in Sources */,
 				A1EF5AF030C02A1F00043041 /* LocationManager.swift in Sources */,
 				A1EF5AE830C0188E00043041 /* WeatherViewModel.swift in Sources */,
 				A1226DEC30BEC3FA00244698 /* ContentView.swift in Sources */,
+				A1CF0A1930C2A39A00F72688 /* CitySearchService.swift in Sources */,
 				A1EF5AE230C0177900043041 /* WeatherModels.swift in Sources */,
 				A1EF5AE430C017E100043041 /* APIConfig.swift in Sources */,
 				A1EF5AEE30C0200500043041 /* FavoriteCitiesView.swift in Sources */,
